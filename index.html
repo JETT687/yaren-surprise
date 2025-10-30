@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Yaren İçin 🌹</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    transition: background 2s ease-in-out;
+  }
+
+  #stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 3px 3px;
+    animation: stars 60s linear infinite;
+  }
+
+  @keyframes stars {
+    from {background-position: 0 0;}
+    to {background-position: 10000px 10000px;}
+  }
+
+  button {
+    z-index: 2;
+    background: #ff4081;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+    background: #ff6699;
+  }
+
+  #message {
+    display: none;
+    z-index: 3;
+    text-align: center;
+    font-size: 22px;
+    line-height: 1.5;
+  }
+
+  .fadeIn {
+    animation: fadeIn 3s forwards;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+</style>
+</head>
+<body>
+  <div id="stars"></div>
+  <button id="btn">🌹 Sürprizi Gör</button>
+  <div id="message">
+    <p>Yaren... sen gökyüzündeki en parlak yıldız gibisin 🌙</p>
+    <p>Her gülüşün sahil rüzgarı kadar huzurlu...</p>
+    <p>Seninle her şey daha güzel, iyi ki varsın 💖</p>
+  </div>
+
+<script>
+  const btn = document.getElementById('btn');
+  const msg = document.getElementById('message');
+  btn.addEventListener('click', () => {
+    document.body.style.background = "linear-gradient(to bottom, #2193b0, #6dd5ed)";
+    document.getElementById('stars').style.display = 'none';
+    btn.style.display = 'none';
+    msg.style.display = 'block';
+    msg.classList.add('fadeIn');
+  });
+</script>
+</body>
+</html>
